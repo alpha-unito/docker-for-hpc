@@ -2,6 +2,7 @@ FROM ubuntu:noble
 
 ARG COMMIT="none"
 ARG CREATION_DATE="none"
+ARG TARGETARCH
 
 LABEL org.opencontainers.image.authors="Iacopo Colonnelli <iacopo.colonnelli@unito.it>"
 LABEL org.opencontainers.image.base.name="docker.io/ubuntu:noble"
@@ -26,7 +27,9 @@ RUN apt update                                                                  
         supervisor                                                                         \
         wget                                                                               \
  && rm -rf /var/lib/apt/lists/*                                                            \
- && wget -O /bin/gosu https://github.com/tianon/gosu/releases/download/1.17/gosu-amd64     \
+ && wget                                                                                   \
+     -O /bin/gosu                                                                          \
+     https://github.com/tianon/gosu/releases/download/1.17/gosu-${TARGETARCH}              \
  && chmod +x /bin/gosu                                                                     \
  && gosu nobody true                                                                       \
  && mkdir -p                                                                               \
