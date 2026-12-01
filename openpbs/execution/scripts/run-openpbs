@@ -9,4 +9,7 @@ sed -i "s/__PBS_SERVER_HOST_NAME__/${PBS_SERVER_HOST_NAME}/g" /etc/pbs.conf
 
 source /etc/pbs.conf
 
+mkdir -p "${PBS_HOME}/mom_priv"
+echo '$usecp *:/home/hpcuser /home/hpcuser' > "${PBS_HOME}/mom_priv/config"
+
 ${PBS_EXEC}/sbin/pbs_mom -N

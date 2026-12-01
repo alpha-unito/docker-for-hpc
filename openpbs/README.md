@@ -1,6 +1,6 @@
 # OpenPBS on Docker
 
-This folder contains a fully Dockerized version of the [OpenPBS](https://www.openpbs.org/) queue manager. The version of OpenPBS shipped is the `23.06.06`, which runs on Rocky Linux v8.8.
+This folder contains a fully Dockerized version of the [OpenPBS](https://www.openpbs.org/) queue manager. The version of OpenPBS shipped is the `23.06.06`, which runs on Rocky Linux v10.
 
 This repository contains the source code of different container images:
 
