@@ -29,7 +29,7 @@ RUN curl -fsSL -O https://vcdn.altair.com/rl/OpenPBS/openpbs_23.06.06.rockylinux
  && dnf clean all                                                                           \
  && ssh-keygen -A                                                                           \
  && curl -fsSL -o /bin/gosu                                                                 \
-        https://github.com/tianon/gosu/releases/download/1.17/gosu-amd64                    \
+        https://github.com/tianon/gosu/releases/download/1.17/gosu-${TARGETARCH}            \
  && chmod +x /bin/gosu                                                                      \
  && gosu nobody true                                                                        \
  && mkdir -p                                                                                \
