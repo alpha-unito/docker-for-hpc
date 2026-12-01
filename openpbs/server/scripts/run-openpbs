@@ -25,7 +25,15 @@ if [ ! -f "${PBS_HOME}/pbs_version" ]; then
 fi
 
 sh -c "${PBS_EXEC}/sbin/pbs_server -N" &
-sleep 3
+
+echo "Waiting for OpenPBS server to become ready..."
+for _ in $(seq 1 10); do
+    if ${PBS_EXEC}/bin/qmgr -c "print server" > /dev/null 2>&1; then
+        echo "OpenPBS server is ready."
+        break
+    fi
+    sleep 3
+done
 
 echo "Configure OpenPBS server"
 ${PBS_EXEC}/bin/qmgr -c "set server acl_roots = root"
@@ -33,9 +41,9 @@ ${PBS_EXEC}/bin/qmgr -c "set server job_history_enable = True"
 ${PBS_EXEC}/bin/qmgr -c "set server job_history_duration = 00:05:00"
 
 echo "Configure OpenPBS scheduler"
-${PBS_EXEC}/bin/qmgr -c "set sched sched_host = localhost"
+${PBS_EXEC}/bin/qmgr -c "set sched sched_host = ${PBS_SERVER_HOST_NAME}"
 
-for NODE in $(seq 0 $((PBS_EXECUTION_NODES-1))); do
+for NODE in $(seq 1 ${PBS_EXECUTION_NODES}); do
     echo "Create node ${PBS_EXECUTION_HOST_NAME_PREFIX}-${NODE}"
     ${PBS_EXEC}/bin/qmgr -c "create node ${PBS_EXECUTION_HOST_NAME_PREFIX}-${NODE} queue=workq"
 done

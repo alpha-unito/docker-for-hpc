@@ -1,0 +1,36 @@
+From: GlassOfWhiskey <iacopo.c92@gmail.com>
+Subject: [PATCH] Build: drop references to Python headers removed in 3.12
+
+OpenPBS 23.06.06 unconditionally includes <eval.h> and <pythonrun.h>
+from pbs_python_external.c. Both headers were removed from the
+public include set by CPython 3.12 (Rocky Linux 10 ships Python 3.12
+by default), so the build fails with:
+
+    pbs_python_external.c:57:10: fatal error: eval.h: No such file
+    or directory
+
+pbs_python_private.h already includes <Python.h>, which pulls in
+ceval.h, compile.h and pythonrun.h, providing every symbol used here
+(PyEval_EvalCode, PyEval_GetBuiltins, Py_InitializeEx, Py_Finalize,
+Py_CompileString, Py_file_input, ...). The two explicit includes are
+therefore redundant on Python 3.6+ and simply break the build on
+Python 3.12+, so drop them.
+
+---
+ src/lib/Libpython/pbs_python_external.c | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/src/lib/Libpython/pbs_python_external.c b/src/lib/Libpython/pbs_python_external.c
+index 8e79385..69f06f0 100644
+--- a/src/lib/Libpython/pbs_python_external.c
++++ b/src/lib/Libpython/pbs_python_external.c
+@@ -54,8 +54,6 @@
+ 
+ #ifdef PYTHON
+ 
+ #include <pbs_python_private.h> /* private python file  */
+-#include <eval.h>		/* For PyEval_EvalCode  */
+-#include <pythonrun.h>		/* For Py_SetPythonHome */
+ #include <sys/types.h>
+ #include <sys/stat.h>
+ #include <signal.h>

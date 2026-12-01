@@ -19,6 +19,8 @@ jobs:
             platform: "linux/amd64"
           - on: "ubuntu-26.04-arm"
             platform: "linux/arm64"
+          - on: "ubuntu-24.04-riscv"
+            platform: "linux/riscv64"
     runs-on: ${{ matrix.on }}
     steps:
       - uses: actions/checkout@v7
@@ -96,6 +98,8 @@ jobs:
             platform: "linux/amd64"
           - on: "ubuntu-26.04-arm"
             platform: "linux/arm64"
+          - on: "ubuntu-24.04-riscv"
+            platform: "linux/riscv64"
     runs-on: ${{ matrix.on }}
     steps:
       - uses: actions/checkout@v7
